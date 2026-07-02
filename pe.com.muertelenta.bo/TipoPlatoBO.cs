@@ -8,5 +8,8 @@ namespace pe.com.muertelenta.bo
 {
     public class TipoPlatoBO
     {
+        public int codigo { get; set; }
+        public string nombre { get; set; }
+        public bool estado { get; set; }
     }
 }
