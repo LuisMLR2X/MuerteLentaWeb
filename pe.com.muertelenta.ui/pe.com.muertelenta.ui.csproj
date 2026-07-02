@@ -308,6 +308,7 @@
     </Compile>
     <Compile Include="templates\Plantilla.Master.cs">
       <DependentUpon>Plantilla.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="templates\Plantilla.Master.designer.cs">
       <DependentUpon>Plantilla.Master</DependentUpon>
