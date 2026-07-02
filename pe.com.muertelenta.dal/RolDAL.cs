@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace pe.com.muertelenta.inf
+namespace pe.com.muertelenta.dal
 {
-    public class Class1
+    internal class RolDAL
     {
     }
 }

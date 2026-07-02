@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>9b9dc557-24c4-4ee5-b049-7be52c41b061</ProjectGuid>
+    <ProjectGuid>{9B9DC557-24C4-4EE5-B049-7BE52C41B061}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>pe.com.muertelenta.bal</RootNamespace>
@@ -31,24 +31,39 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System"/>
-    
-    <Reference Include="System.Core"/>
-    <Reference Include="System.Xml.Linq"/>
-    <Reference Include="System.Data.DataSetExtensions"/>
-    
-    
-    <Reference Include="Microsoft.CSharp"/>
-    
-    <Reference Include="System.Data"/>
-    
-    <Reference Include="System.Net.Http"/>
-    
-    <Reference Include="System.Xml"/>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
+    <Compile Include="ClienteBAL.cs" />
+    <Compile Include="DetalleDeOrdenBAL.cs" />
+    <Compile Include="DistritoBAL.cs" />
+    <Compile Include="EmpleadoBAL.cs" />
+    <Compile Include="EstadoCivilBAL.cs" />
+    <Compile Include="OrdenBAL.cs" />
+    <Compile Include="PlatoBAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RefrigerablePlatoBAL.cs" />
+    <Compile Include="RolBAL.cs" />
+    <Compile Include="SexoBAL.cs" />
+    <Compile Include="TipoDocumentoBAL.cs" />
+    <Compile Include="TipoPlatoBAL.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\pe.com.muertelenta.bo\pe.com.muertelenta.bo.csproj">
+      <Project>{FCC52D38-2215-4A29-8C7F-787F34A78D8A}</Project>
+      <Name>pe.com.muertelenta.bo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\pe.com.muertelenta.dal\pe.com.muertelenta.dal.csproj">
+      <Project>{5EC55C96-DE5F-44C8-865E-1D8E9DC45F38}</Project>
+      <Name>pe.com.muertelenta.dal</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
- </Project>
+</Project>

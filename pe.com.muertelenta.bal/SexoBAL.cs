@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace pe.com.muertelenta.bal
 {
-    public class Class1
+    internal class SexoBAL
     {
     }
 }

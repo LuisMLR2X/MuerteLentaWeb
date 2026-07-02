@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace pe.com.muertelenta.dal
+namespace pe.com.muertelenta.bo
 {
-    public class Class1
+    internal class EmpleadoBO
     {
     }
 }

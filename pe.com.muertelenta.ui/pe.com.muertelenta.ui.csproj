@@ -67,11 +67,115 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="cliente\frmcliente.aspx" />
+    <Content Include="cliente\frmhabilitarcliente.aspx" />
+    <Content Include="detalledeorden\frmdetalledeorden.aspx" />
+    <Content Include="detalledeorden\frmhabilitardetalledeorden.aspx" />
+    <Content Include="distrito\frmdistrito.aspx" />
+    <Content Include="distrito\frmhabilitardistrito.aspx" />
+    <Content Include="empleado\frmempleado.aspx" />
+    <Content Include="empleado\frmhabilitarempleado.aspx" />
+    <Content Include="estadocivil\frmestadocivil.aspx" />
+    <Content Include="estadocivil\frmhabilitarestadocivil.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="img\logo.ico" />
+    <Content Include="img\logo.jpg" />
     <Content Include="index.aspx" />
+    <Content Include="menuprincipal.aspx" />
+    <Content Include="orden\frmbuscarcliente.aspx" />
+    <Content Include="orden\frmdetalleorden.aspx" />
+    <Content Include="orden\frmhabilitarorden.aspx" />
+    <Content Include="orden\frmlistarorden.aspx" />
+    <Content Include="orden\frmorden.aspx" />
+    <Content Include="orden\frmordendetalle.aspx" />
+    <Content Include="plato\frmbuscarplato.aspx" />
+    <Content Include="plato\frmhabilitarplato.aspx" />
+    <Content Include="plato\frmplato.aspx" />
+    <Content Include="refrigerableplato\frmbuscarrefrigerableplato.aspx" />
+    <Content Include="refrigerableplato\frmhabilitarrefrigerableplato.aspx" />
+    <Content Include="refrigerableplato\frmrefrigerableplato.aspx" />
+    <Content Include="rol\frmhabilitarrol.aspx" />
+    <Content Include="rol\frmrol.aspx" />
+    <Content Include="sexo\frmhabilitarsexo.aspx" />
+    <Content Include="sexo\frmsexo.aspx" />
+    <Content Include="tipodocumento\frmhabilitartipodocumento.aspx" />
+    <Content Include="tipodocumento\frmtipodocumento.aspx" />
+    <Content Include="tipoplato\frmbuscartipoplato.aspx" />
+    <Content Include="tipoplato\frmhabilitartipoplato.aspx" />
+    <Content Include="tipoplato\frmtipoplato.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="cliente\frmcliente.aspx.cs">
+      <DependentUpon>frmcliente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="cliente\frmcliente.aspx.designer.cs">
+      <DependentUpon>frmcliente.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="cliente\frmhabilitarcliente.aspx.cs">
+      <DependentUpon>frmhabilitarcliente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="cliente\frmhabilitarcliente.aspx.designer.cs">
+      <DependentUpon>frmhabilitarcliente.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="detalledeorden\frmdetalledeorden.aspx.cs">
+      <DependentUpon>frmdetalledeorden.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="detalledeorden\frmdetalledeorden.aspx.designer.cs">
+      <DependentUpon>frmdetalledeorden.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="detalledeorden\frmhabilitardetalledeorden.aspx.cs">
+      <DependentUpon>frmhabilitardetalledeorden.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="detalledeorden\frmhabilitardetalledeorden.aspx.designer.cs">
+      <DependentUpon>frmhabilitardetalledeorden.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="distrito\frmdistrito.aspx.cs">
+      <DependentUpon>frmdistrito.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="distrito\frmdistrito.aspx.designer.cs">
+      <DependentUpon>frmdistrito.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="distrito\frmhabilitardistrito.aspx.cs">
+      <DependentUpon>frmhabilitardistrito.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="distrito\frmhabilitardistrito.aspx.designer.cs">
+      <DependentUpon>frmhabilitardistrito.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empleado\frmempleado.aspx.cs">
+      <DependentUpon>frmempleado.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empleado\frmempleado.aspx.designer.cs">
+      <DependentUpon>frmempleado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empleado\frmhabilitarempleado.aspx.cs">
+      <DependentUpon>frmhabilitarempleado.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empleado\frmhabilitarempleado.aspx.designer.cs">
+      <DependentUpon>frmhabilitarempleado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="estadocivil\frmestadocivil.aspx.cs">
+      <DependentUpon>frmestadocivil.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="estadocivil\frmestadocivil.aspx.designer.cs">
+      <DependentUpon>frmestadocivil.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="estadocivil\frmhabilitarestadocivil.aspx.cs">
+      <DependentUpon>frmhabilitarestadocivil.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="estadocivil\frmhabilitarestadocivil.aspx.designer.cs">
+      <DependentUpon>frmhabilitarestadocivil.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -82,10 +186,171 @@
     <Compile Include="index.aspx.designer.cs">
       <DependentUpon>index.aspx</DependentUpon>
     </Compile>
+    <Compile Include="menuprincipal.aspx.cs">
+      <DependentUpon>menuprincipal.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="menuprincipal.aspx.designer.cs">
+      <DependentUpon>menuprincipal.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="orden\frmbuscarcliente.aspx.cs">
+      <DependentUpon>frmbuscarcliente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="orden\frmbuscarcliente.aspx.designer.cs">
+      <DependentUpon>frmbuscarcliente.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="orden\frmdetalleorden.aspx.cs">
+      <DependentUpon>frmdetalleorden.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="orden\frmdetalleorden.aspx.designer.cs">
+      <DependentUpon>frmdetalleorden.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="orden\frmhabilitarorden.aspx.cs">
+      <DependentUpon>frmhabilitarorden.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="orden\frmhabilitarorden.aspx.designer.cs">
+      <DependentUpon>frmhabilitarorden.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="orden\frmlistarorden.aspx.cs">
+      <DependentUpon>frmlistarorden.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="orden\frmlistarorden.aspx.designer.cs">
+      <DependentUpon>frmlistarorden.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="orden\frmorden.aspx.cs">
+      <DependentUpon>frmorden.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="orden\frmorden.aspx.designer.cs">
+      <DependentUpon>frmorden.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="orden\frmordendetalle.aspx.cs">
+      <DependentUpon>frmordendetalle.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="orden\frmordendetalle.aspx.designer.cs">
+      <DependentUpon>frmordendetalle.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="plato\frmbuscarplato.aspx.cs">
+      <DependentUpon>frmbuscarplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="plato\frmbuscarplato.aspx.designer.cs">
+      <DependentUpon>frmbuscarplato.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="plato\frmhabilitarplato.aspx.cs">
+      <DependentUpon>frmhabilitarplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="plato\frmhabilitarplato.aspx.designer.cs">
+      <DependentUpon>frmhabilitarplato.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="plato\frmplato.aspx.cs">
+      <DependentUpon>frmplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="plato\frmplato.aspx.designer.cs">
+      <DependentUpon>frmplato.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="refrigerableplato\frmbuscarrefrigerableplato.aspx.cs">
+      <DependentUpon>frmbuscarrefrigerableplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="refrigerableplato\frmbuscarrefrigerableplato.aspx.designer.cs">
+      <DependentUpon>frmbuscarrefrigerableplato.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="refrigerableplato\frmhabilitarrefrigerableplato.aspx.cs">
+      <DependentUpon>frmhabilitarrefrigerableplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="refrigerableplato\frmhabilitarrefrigerableplato.aspx.designer.cs">
+      <DependentUpon>frmhabilitarrefrigerableplato.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="refrigerableplato\frmrefrigerableplato.aspx.cs">
+      <DependentUpon>frmrefrigerableplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="refrigerableplato\frmrefrigerableplato.aspx.designer.cs">
+      <DependentUpon>frmrefrigerableplato.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="rol\frmhabilitarrol.aspx.cs">
+      <DependentUpon>frmhabilitarrol.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="rol\frmhabilitarrol.aspx.designer.cs">
+      <DependentUpon>frmhabilitarrol.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="rol\frmrol.aspx.cs">
+      <DependentUpon>frmrol.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="rol\frmrol.aspx.designer.cs">
+      <DependentUpon>frmrol.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="sexo\frmhabilitarsexo.aspx.cs">
+      <DependentUpon>frmhabilitarsexo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="sexo\frmhabilitarsexo.aspx.designer.cs">
+      <DependentUpon>frmhabilitarsexo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="sexo\frmsexo.aspx.cs">
+      <DependentUpon>frmsexo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="sexo\frmsexo.aspx.designer.cs">
+      <DependentUpon>frmsexo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="templates\Plantilla.Master.cs">
+      <DependentUpon>Plantilla.Master</DependentUpon>
+    </Compile>
+    <Compile Include="templates\Plantilla.Master.designer.cs">
+      <DependentUpon>Plantilla.Master</DependentUpon>
+    </Compile>
+    <Compile Include="tipodocumento\frmhabilitartipodocumento.aspx.cs">
+      <DependentUpon>frmhabilitartipodocumento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tipodocumento\frmhabilitartipodocumento.aspx.designer.cs">
+      <DependentUpon>frmhabilitartipodocumento.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="tipodocumento\frmtipodocumento.aspx.cs">
+      <DependentUpon>frmtipodocumento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tipodocumento\frmtipodocumento.aspx.designer.cs">
+      <DependentUpon>frmtipodocumento.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="tipoplato\frmbuscartipoplato.aspx.cs">
+      <DependentUpon>frmbuscartipoplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tipoplato\frmbuscartipoplato.aspx.designer.cs">
+      <DependentUpon>frmbuscartipoplato.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="tipoplato\frmhabilitartipoplato.aspx.cs">
+      <DependentUpon>frmhabilitartipoplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tipoplato\frmhabilitartipoplato.aspx.designer.cs">
+      <DependentUpon>frmhabilitartipoplato.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="tipoplato\frmtipoplato.aspx.cs">
+      <DependentUpon>frmtipoplato.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tipoplato\frmtipoplato.aspx.designer.cs">
+      <DependentUpon>frmtipoplato.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <Content Include="templates\Plantilla.Master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -96,6 +361,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="util\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
