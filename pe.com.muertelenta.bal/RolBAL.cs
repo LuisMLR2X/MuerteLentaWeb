@@ -1,4 +1,5 @@
 ﻿using pe.com.muertelenta.bo;
+using pe.com.muertelenta.dal;
 using System;
 using System.Collections.Generic;
 using System.Linq;

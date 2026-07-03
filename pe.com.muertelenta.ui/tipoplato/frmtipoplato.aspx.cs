@@ -3,9 +3,6 @@ using pe.com.muertelenta.bo;
 using pe.com.muertelenta.ui.util;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -13,16 +10,9 @@ namespace pe.com.muertelenta.ui.tipoplato
 {
     public partial class frmtipoplato : System.Web.UI.Page
     {
-        //creamos un objeto de TipoPlatoBAL
         private TipoPlatoBAL bal = new TipoPlatoBAL();
-        //creamos un objeto de TipoPlatoBO
         private TipoPlatoBO obj = new TipoPlatoBO();
-        //declaramos variables
-        private int cod = 0;
-        private string nom = "";
-        private bool est = false, res = false;
 
-        //creamos un procedimiento para bloquear
         private void Bloquear()
         {
             txtCod.Enabled = false;
@@ -33,7 +23,6 @@ namespace pe.com.muertelenta.ui.tipoplato
             btnEliminar.Enabled = false;
         }
 
-        //creamos un procedimiento para desbloquear
         private void Desbloquear()
         {
             txtCod.Enabled = true;
@@ -44,13 +33,6 @@ namespace pe.com.muertelenta.ui.tipoplato
             btnEliminar.Enabled = true;
         }
 
-        //creamos un procedimiento de solo lectura
-        private void SoleLectura()
-        {
-            txtCod.ReadOnly = true;
-        }
-
-        //creamos un procedimiento para limpiar
         private void Limpiar()
         {
             txtCod.Text = "";
@@ -58,105 +40,61 @@ namespace pe.com.muertelenta.ui.tipoplato
             chkEst.Checked = false;
         }
 
-        //creamos un procedimiento para cargar TipoPlato
         private void CargarTipoPlato()
         {
-            //creamos una lista para almacenar los valores
-            List<TipoPlatoBO> tipoplatos = bal.findAllCustom();
-            //asignamos los valores al DataGridView
-            gvTipoPlato.DataSource = tipoplatos;
+            gvTipoPlato.DataSource = bal.findAll();
             gvTipoPlato.DataBind();
         }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                //bloqueamos los controles
                 Bloquear();
-                //hacemos las caja de solo lectura
-                SoleLectura();
-                //llamamos al procedimiento para cargar los tipos de platos
+                txtCod.ReadOnly = true;
                 CargarTipoPlato();
             }
-
         }
 
         protected void btnNuevo_Click(object sender, EventArgs e)
         {
-            //llamamos al metodo para desbloquear
             Desbloquear();
-            //llamamos al metodo para limpiar
             Limpiar();
-            //bloqueamos el boton nuevo
             btnNuevo.Enabled = false;
-            //mostramos el siguiente codigo del tipoplato
             txtCod.Text = bal.setCode().ToString();
         }
 
         protected void btnRegistrar_Click(object sender, EventArgs e)
         {
-            //controlamos los errores
-            try
+            if (string.IsNullOrEmpty(txtNom.Text))
             {
-                //validamos los controles
-                if (txtNom.Text == "")
-                {
-                    //agregamos un mensaje
-                    Util.MensajePersonalizado(this, "Ingrese el nombre");
-                    //asignamos el cursor al control validado
-                    txtNom.Focus();
-                }
-                else
-                {
-                    //se programa el funcionamiento del boton
-                    //capturando valores
-                    nom = txtNom.Text;
-                    est = chkEst.Checked;
-                    //emviamos los objetos a la clase
-                    obj.nombre = nom;
-                    obj.estado = est;
-                    //ejecutamos la funcion
-                    res = bal.add(obj);
-                    //evaluamos el resultado
-                    if (res == true)
-                    {
-                        //agregamos un mensaje
-                        Util.MensajePersonalizado(this, "Se registro el Tipo de Plato");
-                        //cargamos nuevamente los datos
-                        CargarTipoPlato();
-                        //limpiamos los controles
-                        Limpiar();
-                        //bloqueamos los controles
-                        Bloquear();
-                        //habilitamos el boton nuevo
-                        btnNuevo.Enabled = true;
-                    }
-                    else
-                    {
-                        //agregamos un mensaje
-                        Util.MensajePersonalizado(this, "No se registro el tipo de plato");
-                    }
-                }
+                Util.MensajePersonalizado(this, "Ingrese el nombre");
+                return;
             }
-            catch (Exception ex)
+            obj.nombre = txtNom.Text;
+            obj.estado = chkEst.Checked;
+            if (bal.add(obj))
             {
-
-                Debug.WriteLine(ex.ToString());
+                Util.MensajePersonalizado(this, "Se registró el Tipo de Plato");
+                CargarTipoPlato();
+                Limpiar();
+                Bloquear();
+                btnNuevo.Enabled = true;
+            }
+            else
+            {
+                Util.MensajePersonalizado(this, "No se registró el tipo de plato");
             }
         }
 
         protected void btnActualizar_Click(object sender, EventArgs e)
         {
-            cod = Convert.ToInt32(txtCod.Text);
-            nom = txtNom.Text;
-            est = chkEst.Checked;
-            obj.codigo = cod;
-            obj.nombre = nom;
-            obj.estado = est;
-            res = bal.update(obj, cod);
-            if (res == true)
+            obj.codigo = Convert.ToInt32(txtCod.Text);
+            obj.nombre = txtNom.Text;
+            obj.estado = chkEst.Checked;
+            if (bal.update(obj, obj.codigo))
             {
-                Util.MensajePersonalizado(this, "Se actualizo el Tipo de Plato");
+                Util.MensajePersonalizado(this, "Se actualizó el Tipo de Plato");
                 CargarTipoPlato();
                 Limpiar();
                 Bloquear();
@@ -166,18 +104,14 @@ namespace pe.com.muertelenta.ui.tipoplato
             {
                 Util.MensajePersonalizado(this, "No se pudo actualizar el Tipo de Plato");
             }
-
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)
         {
-
-            cod = Convert.ToInt32(txtCod.Text);
-            obj.codigo = cod;
-            res = bal.delete(cod);
-            if (res == true)
+            int cod = Convert.ToInt32(txtCod.Text);
+            if (bal.delete(cod))
             {
-                Util.MensajePersonalizado(this, "Se elimino el Tipo de Plato");
+                Util.MensajePersonalizado(this, "Se eliminó el Tipo de Plato");
                 CargarTipoPlato();
                 Limpiar();
                 Bloquear();
@@ -187,7 +121,6 @@ namespace pe.com.muertelenta.ui.tipoplato
             {
                 Util.MensajePersonalizado(this, "No se pudo eliminar el Tipo de Plato");
             }
-
         }
 
         protected void btnHabilitar_Click(object sender, EventArgs e)
@@ -195,29 +128,22 @@ namespace pe.com.muertelenta.ui.tipoplato
             Util.AbrirPagina("frmhabilitartipoplato.aspx");
         }
 
+        protected void btnBuscar_Click(object sender, EventArgs e)
+        {
+            Util.AbrirPagina("frmbuscartipoplato.aspx");
+        }
+
         protected void gvTipoPlato_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            //cuando seleccionamos una fila de la tabla
             if (e.CommandName == "Seleccionar")
             {
                 Desbloquear();
                 btnRegistrar.Enabled = false;
-                //capturamos el indice
                 int index = Convert.ToInt32(e.CommandArgument);
-                //fila seleccionada
-                GridViewRow selectedRow = gvTipoPlato.Rows[index];
-                //asignamos los valores a los controles
-                txtCod.Text = selectedRow.Cells[0].Text;
-                txtNom.Text = selectedRow.Cells[1].Text;
-                //para el checkbox
-                if ((selectedRow.Cells[2].Controls[0] as DataBoundLiteralControl).Text.Trim().Equals("Habilitado"))
-                {
-                    chkEst.Checked = true;
-                }
-                else
-                {
-                    chkEst.Checked = false;
-                }
+                GridViewRow row = gvTipoPlato.Rows[index];
+                txtCod.Text = row.Cells[0].Text;
+                txtNom.Text = row.Cells[1].Text;
+                chkEst.Checked = (row.Cells[2].Controls[0] as DataBoundLiteralControl).Text.Trim() == "Habilitado";
             }
         }
     }
