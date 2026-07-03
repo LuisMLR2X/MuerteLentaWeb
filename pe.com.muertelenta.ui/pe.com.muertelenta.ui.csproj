@@ -67,6 +67,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="cliente\frmbuscarcliente.aspx" />
     <Content Include="cliente\frmcliente.aspx" />
     <Content Include="cliente\frmhabilitarcliente.aspx" />
     <Content Include="detalledeorden\frmdetalledeorden.aspx" />
@@ -106,6 +107,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="cliente\frmbuscarcliente.aspx.cs">
+      <DependentUpon>frmbuscarcliente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="cliente\frmbuscarcliente.aspx.designer.cs">
+      <DependentUpon>frmbuscarcliente.aspx</DependentUpon>
+    </Compile>
     <Compile Include="cliente\frmcliente.aspx.cs">
       <DependentUpon>frmcliente.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

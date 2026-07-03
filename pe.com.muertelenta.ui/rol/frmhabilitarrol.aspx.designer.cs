@@ -7,11 +7,29 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace pe.com.muertelenta.ui
+namespace pe.com.muertelenta.ui.rol
 {
 
 
-    public partial class menuprincipal
+    public partial class frmhabilitarrol
     {
+
+        /// <summary>
+        /// btnRegresar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnRegresar;
+
+        /// <summary>
+        /// gvRol control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvRol;
     }
 }

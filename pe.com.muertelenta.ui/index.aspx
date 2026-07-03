@@ -39,7 +39,7 @@
                 </div>
 
                 <div class="d-flex justify-content-center">
-                    <asp:Button ID="btnIngresar" runat="server" Text="Ingresar" CssClass="btn btn-primary w-50" />
+                    <asp:Button ID="btnIngresar" runat="server" Text="Ingresar" CssClass="btn btn-primary w-50" OnClick="btnIngresar_Click" />
                     <asp:HyperLink ID="HyperLink1" runat="server" CssClass="btn btn-dark w-50" NavigateUrl="~/menuprincipal.aspx">Ir al Menu</asp:HyperLink>
                 </div>
             </form>
