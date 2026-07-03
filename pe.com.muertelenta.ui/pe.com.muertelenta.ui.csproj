@@ -348,6 +348,7 @@
     <Compile Include="tipoplato\frmtipoplato.aspx.designer.cs">
       <DependentUpon>frmtipoplato.aspx</DependentUpon>
     </Compile>
+    <Compile Include="util\Util.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -362,7 +363,20 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
-    <Folder Include="util\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\pe.com.muertelenta.bal\pe.com.muertelenta.bal.csproj">
+      <Project>{9b9dc557-24c4-4ee5-b049-7be52c41b061}</Project>
+      <Name>pe.com.muertelenta.bal</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\pe.com.muertelenta.bo\pe.com.muertelenta.bo.csproj">
+      <Project>{FCC52D38-2215-4A29-8C7F-787F34A78D8A}</Project>
+      <Name>pe.com.muertelenta.bo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\pe.com.muertelenta.dal\pe.com.muertelenta.dal.csproj">
+      <Project>{5EC55C96-DE5F-44C8-865E-1D8E9DC45F38}</Project>
+      <Name>pe.com.muertelenta.dal</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

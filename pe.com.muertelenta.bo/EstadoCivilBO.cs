@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace pe.com.muertelenta.bo
 {
-    internal class EstadoCivilBO
+    public class EstadoCivilBO
     {
+        public int codigo { get; set; }
+        public string nombre { get; set; }
+        public bool estado { get; set; }
     }
 }

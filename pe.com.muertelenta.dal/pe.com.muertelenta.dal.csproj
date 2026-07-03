@@ -43,10 +43,10 @@
   <ItemGroup>
     <Compile Include="ClienteDAL.cs" />
     <Compile Include="ConexionDAL.cs" />
-    <Compile Include="DetalleDeOrdenDAL.cs" />
     <Compile Include="DistritoDAL.cs" />
     <Compile Include="EmpleadoDAL.cs" />
     <Compile Include="EstadoCivilDAL.cs" />
+    <Compile Include="OrdenDAL.cs" />
     <Compile Include="PlatoDAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RefrigerablePlatoDAL.cs" />

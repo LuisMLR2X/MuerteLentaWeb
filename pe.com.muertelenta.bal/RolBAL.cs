@@ -1,4 +1,5 @@
-﻿using System;
+﻿using pe.com.muertelenta.bo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,48 @@ using System.Threading.Tasks;
 
 namespace pe.com.muertelenta.bal
 {
-    internal class RolBAL
+    public class RolBAL
     {
+        RolDAL dal = new RolDAL();
+
+        public List<RolBO> findAll()
+        {
+            return dal.findAll();
+        }
+
+        public List<RolBO> findAllCustom()
+        {
+            return dal.findAllCustom();
+        }
+
+        public bool add(RolBO obj)
+        {
+            return dal.add(obj);
+        }
+
+        public RolBO findById(int id)
+        {
+            return dal.findById(id);
+        }
+
+        public bool update(RolBO obj, int id)
+        {
+            return dal.update(obj, id);
+        }
+
+        public bool delete(int id)
+        {
+            return dal.delete(id);
+        }
+
+        public bool enable(int id)
+        {
+            return dal.enable(id);
+        }
+
+        public int setCode()
+        {
+            return dal.setCode();
+        }
     }
 }

@@ -42,7 +42,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ClienteBAL.cs" />
-    <Compile Include="DetalleDeOrdenBAL.cs" />
     <Compile Include="DistritoBAL.cs" />
     <Compile Include="EmpleadoBAL.cs" />
     <Compile Include="EstadoCivilBAL.cs" />
@@ -63,6 +62,10 @@
     <ProjectReference Include="..\pe.com.muertelenta.dal\pe.com.muertelenta.dal.csproj">
       <Project>{5EC55C96-DE5F-44C8-865E-1D8E9DC45F38}</Project>
       <Name>pe.com.muertelenta.dal</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\pe.com.muertelenta.inf\pe.com.muertelenta.inf.csproj">
+      <Project>{2d6d44d2-666c-4899-9ad4-6f6be89f919b}</Project>
+      <Name>pe.com.muertelenta.inf</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
