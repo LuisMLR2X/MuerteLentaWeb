@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Muerte Lenta | Distrito" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmdistrito.aspx.cs" Inherits="pe.com.muertelenta.ui.distrito.frmdistrito" %>
+﻿<%@ Page Title="Muerte Lenta | Distrito" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmdistrito.aspx.cs" Inherits="pe.com.muertelenta.ui.distrito.frmdistrito" ValidateRequest="false" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -16,6 +16,7 @@
     <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" OnClick="btnActualizar_Click" />
     <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" OnClick="btnEliminar_Click" OnClientClick="return confirm('¿Quieres eliminar el registro?');" />
     <asp:Button ID="btnHabilitar" runat="server" Text="Habilitar" OnClick="btnHabilitar_Click" />
+    <asp:Button ID="btnIrBuscar" runat="server" Text="Buscar" OnClick="btnIrBuscar_Click" />
     <br />
     <asp:GridView ID="gvDistrito" runat="server" OnRowCommand="gvDistrito_RowCommand" AutoGenerateColumns="false">
         <Columns>

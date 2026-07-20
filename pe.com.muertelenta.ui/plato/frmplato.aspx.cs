@@ -2,7 +2,7 @@
 using pe.com.muertelenta.bo;
 using pe.com.muertelenta.ui.util;
 using System;
-using System.Web.UI;
+using System.Web;
 using System.Web.UI.WebControls;
 
 namespace pe.com.muertelenta.ui.plato
@@ -173,7 +173,7 @@ namespace pe.com.muertelenta.ui.plato
             Util.AbrirPagina("frmhabilitarplato.aspx");
         }
 
-        protected void btnBuscar_Click(object sender, EventArgs e)
+        protected void btnIrBuscar_Click(object sender, EventArgs e)
         {
             Util.AbrirPagina("frmbuscarplato.aspx");
         }
@@ -185,27 +185,28 @@ namespace pe.com.muertelenta.ui.plato
                 Desbloquear();
                 btnRegistrar.Enabled = false;
                 int index = Convert.ToInt32(e.CommandArgument);
-                GridViewRow row = gvPlato.Rows[index];
+                int cod = Convert.ToInt32(gvPlato.Rows[index].Cells[0].Text);
 
-                txtCod.Text = row.Cells[0].Text;
-                txtNom.Text = row.Cells[1].Text;
-                txtDesc.Text = row.Cells[2].Text;
-                txtPre.Text = row.Cells[3].Text;
-                txtCan.Text = row.Cells[4].Text;
-                txtFecIng.Text = Convert.ToDateTime(row.Cells[5].Text).ToString("yyyy-MM-dd");
-                txtFecCad.Text = Convert.ToDateTime(row.Cells[6].Text).ToString("yyyy-MM-dd");
+                PlatoBO plat = bal.findById(cod);
+                if (plat != null)
+                {
+                    txtCod.Text = plat.codigo.ToString();
+                    txtNom.Text = HttpUtility.HtmlDecode(plat.nombre);
+                    txtDesc.Text = HttpUtility.HtmlDecode(plat.descripcion);
+                    txtPre.Text = plat.precio.ToString();
+                    txtCan.Text = plat.cantidad.ToString();
+                    txtFecIng.Text = plat.fechaingreso.ToString("yyyy-MM-dd");
+                    txtFecCad.Text = plat.fechacaducidad.ToString("yyyy-MM-dd");
+                    chkEst.Checked = plat.estado;
 
-                string nomTipoPlato = (row.Cells[7].Controls[0] as DataBoundLiteralControl)?.Text.Trim() ?? row.Cells[7].Text.Trim();
-                ddlTipoPlato.ClearSelection();
-                if (ddlTipoPlato.Items.FindByText(nomTipoPlato) != null)
-                    ddlTipoPlato.Items.FindByText(nomTipoPlato).Selected = true;
+                    ddlTipoPlato.ClearSelection();
+                    if (ddlTipoPlato.Items.FindByText(plat.tipoplato.nombre) != null)
+                        ddlTipoPlato.Items.FindByText(plat.tipoplato.nombre).Selected = true;
 
-                string nomRefPlato = (row.Cells[8].Controls[0] as DataBoundLiteralControl)?.Text.Trim() ?? row.Cells[8].Text.Trim();
-                ddlRefPlato.ClearSelection();
-                if (ddlRefPlato.Items.FindByText(nomRefPlato) != null)
-                    ddlRefPlato.Items.FindByText(nomRefPlato).Selected = true;
-
-                chkEst.Checked = (row.Cells[9].Controls[0] as DataBoundLiteralControl).Text.Trim() == "Habilitado";
+                    ddlRefPlato.ClearSelection();
+                    if (ddlRefPlato.Items.FindByText(plat.refrigerableplato.nombre) != null)
+                        ddlRefPlato.Items.FindByText(plat.refrigerableplato.nombre).Selected = true;
+                }
             }
         }
     }

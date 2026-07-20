@@ -114,6 +114,15 @@ namespace pe.com.muertelenta.ui.estadocivil
         protected global::System.Web.UI.WebControls.Button btnHabilitar;
 
         /// <summary>
+        /// btnIrBuscar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnIrBuscar;
+
+        /// <summary>
         /// gvEstadoCivil control.
         /// </summary>
         /// <remarks>

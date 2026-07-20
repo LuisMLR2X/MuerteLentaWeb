@@ -2,6 +2,7 @@
 using pe.com.muertelenta.bo;
 using pe.com.muertelenta.ui.util;
 using System;
+using System.Web;
 using System.Web.UI.WebControls;
 
 namespace pe.com.muertelenta.ui.empleado
@@ -227,6 +228,11 @@ namespace pe.com.muertelenta.ui.empleado
             Util.AbrirPagina("frmhabilitarempleado.aspx");
         }
 
+        protected void btnIrBuscar_Click(object sender, EventArgs e)
+        {
+            Util.AbrirPagina("frmbuscarempleado.aspx");
+        }
+
         protected void gvEmpleado_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "Seleccionar")
@@ -240,26 +246,40 @@ namespace pe.com.muertelenta.ui.empleado
                 if (emp != null)
                 {
                     txtCod.Text = emp.codigo.ToString();
-                    txtNom.Text = emp.nombre;
-                    txtApePat.Text = emp.apepat;
-                    txtApeMat.Text = emp.apemat;
-                    txtNumDoc.Text = emp.numdoc;
+                    txtNom.Text = HttpUtility.HtmlDecode(emp.nombre);
+                    txtApePat.Text = HttpUtility.HtmlDecode(emp.apepat);
+                    txtApeMat.Text = HttpUtility.HtmlDecode(emp.apemat);
+                    txtNumDoc.Text = HttpUtility.HtmlDecode(emp.numdoc);
                     txtFec.Text = emp.fecha.ToString("yyyy-MM-dd");
-                    txtDir.Text = emp.direccion;
-                    txtTel.Text = emp.telefono;
-                    txtCel.Text = emp.celular;
-                    txtCor.Text = emp.correo;
-                    txtUsu.Text = emp.usuario;
-                    txtCla.Text = emp.clave;
+                    txtDir.Text = HttpUtility.HtmlDecode(emp.direccion);
+                    txtTel.Text = HttpUtility.HtmlDecode(emp.telefono);
+                    txtCel.Text = HttpUtility.HtmlDecode(emp.celular);
+                    txtCor.Text = HttpUtility.HtmlDecode(emp.correo);
+                    txtUsu.Text = HttpUtility.HtmlDecode(emp.usuario);
+                    txtCla.Text = HttpUtility.HtmlDecode(emp.clave);
                     txtSue.Text = emp.sueldo.ToString();
                     txtNumHor.Text = emp.numhoras.ToString();
                     chkEst.Checked = emp.estado;
 
-                    ddlDistrito.SelectedValue = emp.distrito.codigo.ToString();
-                    ddlRol.SelectedValue = emp.rol.codigo.ToString();
-                    ddlSexo.SelectedValue = emp.sexo.codigo.ToString();
-                    ddlTipoDoc.SelectedValue = emp.tipodocumento.codigo.ToString();
-                    ddlEstadoCivil.SelectedValue = emp.estadocivil.codigo.ToString();
+                    ddlDistrito.ClearSelection();
+                    if (ddlDistrito.Items.FindByValue(emp.distrito.codigo.ToString()) != null)
+                        ddlDistrito.SelectedValue = emp.distrito.codigo.ToString();
+
+                    ddlRol.ClearSelection();
+                    if (ddlRol.Items.FindByValue(emp.rol.codigo.ToString()) != null)
+                        ddlRol.SelectedValue = emp.rol.codigo.ToString();
+
+                    ddlSexo.ClearSelection();
+                    if (ddlSexo.Items.FindByValue(emp.sexo.codigo.ToString()) != null)
+                        ddlSexo.SelectedValue = emp.sexo.codigo.ToString();
+
+                    ddlTipoDoc.ClearSelection();
+                    if (ddlTipoDoc.Items.FindByValue(emp.tipodocumento.codigo.ToString()) != null)
+                        ddlTipoDoc.SelectedValue = emp.tipodocumento.codigo.ToString();
+
+                    ddlEstadoCivil.ClearSelection();
+                    if (ddlEstadoCivil.Items.FindByValue(emp.estadocivil.codigo.ToString()) != null)
+                        ddlEstadoCivil.SelectedValue = emp.estadocivil.codigo.ToString();
                 }
             }
         }

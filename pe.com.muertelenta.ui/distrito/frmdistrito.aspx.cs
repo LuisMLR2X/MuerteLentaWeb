@@ -2,6 +2,7 @@
 using pe.com.muertelenta.bo;
 using pe.com.muertelenta.ui.util;
 using System;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -127,6 +128,11 @@ namespace pe.com.muertelenta.ui.distrito
             Util.AbrirPagina("frmhabilitardistrito.aspx");
         }
 
+        protected void btnIrBuscar_Click(object sender, EventArgs e)
+        {
+            Util.AbrirPagina("frmbuscardistrito.aspx");
+        }
+
         protected void gvDistrito_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "Seleccionar")
@@ -136,7 +142,7 @@ namespace pe.com.muertelenta.ui.distrito
                 int index = Convert.ToInt32(e.CommandArgument);
                 GridViewRow row = gvDistrito.Rows[index];
                 txtCod.Text = row.Cells[0].Text;
-                txtNom.Text = row.Cells[1].Text;
+                txtNom.Text = HttpUtility.HtmlDecode(row.Cells[1].Text);
                 chkEst.Checked = (row.Cells[2].Controls[0] as DataBoundLiteralControl).Text.Trim() == "Habilitado";
             }
         }

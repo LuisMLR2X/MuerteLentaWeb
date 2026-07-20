@@ -72,10 +72,13 @@
     <Content Include="cliente\frmhabilitarcliente.aspx" />
     <Content Include="detalledeorden\frmdetalledeorden.aspx" />
     <Content Include="detalledeorden\frmhabilitardetalledeorden.aspx" />
+    <Content Include="distrito\frmbuscardistrito.aspx" />
     <Content Include="distrito\frmdistrito.aspx" />
     <Content Include="distrito\frmhabilitardistrito.aspx" />
+    <Content Include="empleado\frmbuscarempleado.aspx" />
     <Content Include="empleado\frmempleado.aspx" />
     <Content Include="empleado\frmhabilitarempleado.aspx" />
+    <Content Include="estadocivil\frmbuscarestadocivil.aspx" />
     <Content Include="estadocivil\frmestadocivil.aspx" />
     <Content Include="estadocivil\frmhabilitarestadocivil.aspx" />
     <Content Include="Global.asax" />
@@ -95,10 +98,13 @@
     <Content Include="refrigerableplato\frmbuscarrefrigerableplato.aspx" />
     <Content Include="refrigerableplato\frmhabilitarrefrigerableplato.aspx" />
     <Content Include="refrigerableplato\frmrefrigerableplato.aspx" />
+    <Content Include="rol\frmbuscarrol.aspx" />
     <Content Include="rol\frmhabilitarrol.aspx" />
     <Content Include="rol\frmrol.aspx" />
+    <Content Include="sexo\frmbuscarsexo.aspx" />
     <Content Include="sexo\frmhabilitarsexo.aspx" />
     <Content Include="sexo\frmsexo.aspx" />
+    <Content Include="tipodocumento\frmbuscartipodocumento.aspx" />
     <Content Include="tipodocumento\frmhabilitartipodocumento.aspx" />
     <Content Include="tipodocumento\frmtipodocumento.aspx" />
     <Content Include="tipoplato\frmbuscartipoplato.aspx" />
@@ -142,6 +148,13 @@
     <Compile Include="detalledeorden\frmhabilitardetalledeorden.aspx.designer.cs">
       <DependentUpon>frmhabilitardetalledeorden.aspx</DependentUpon>
     </Compile>
+    <Compile Include="distrito\frmbuscardistrito.aspx.cs">
+      <DependentUpon>frmbuscardistrito.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="distrito\frmbuscardistrito.aspx.designer.cs">
+      <DependentUpon>frmbuscardistrito.aspx</DependentUpon>
+    </Compile>
     <Compile Include="distrito\frmdistrito.aspx.cs">
       <DependentUpon>frmdistrito.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -156,6 +169,13 @@
     <Compile Include="distrito\frmhabilitardistrito.aspx.designer.cs">
       <DependentUpon>frmhabilitardistrito.aspx</DependentUpon>
     </Compile>
+    <Compile Include="empleado\frmbuscarempleado.aspx.cs">
+      <DependentUpon>frmbuscarempleado.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empleado\frmbuscarempleado.aspx.designer.cs">
+      <DependentUpon>frmbuscarempleado.aspx</DependentUpon>
+    </Compile>
     <Compile Include="empleado\frmempleado.aspx.cs">
       <DependentUpon>frmempleado.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -169,6 +189,13 @@
     </Compile>
     <Compile Include="empleado\frmhabilitarempleado.aspx.designer.cs">
       <DependentUpon>frmhabilitarempleado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="estadocivil\frmbuscarestadocivil.aspx.cs">
+      <DependentUpon>frmbuscarestadocivil.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="estadocivil\frmbuscarestadocivil.aspx.designer.cs">
+      <DependentUpon>frmbuscarestadocivil.aspx</DependentUpon>
     </Compile>
     <Compile Include="estadocivil\frmestadocivil.aspx.cs">
       <DependentUpon>frmestadocivil.aspx</DependentUpon>
@@ -286,6 +313,13 @@
     <Compile Include="refrigerableplato\frmrefrigerableplato.aspx.designer.cs">
       <DependentUpon>frmrefrigerableplato.aspx</DependentUpon>
     </Compile>
+    <Compile Include="rol\frmbuscarrol.aspx.cs">
+      <DependentUpon>frmbuscarrol.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="rol\frmbuscarrol.aspx.designer.cs">
+      <DependentUpon>frmbuscarrol.aspx</DependentUpon>
+    </Compile>
     <Compile Include="rol\frmhabilitarrol.aspx.cs">
       <DependentUpon>frmhabilitarrol.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -299,6 +333,13 @@
     </Compile>
     <Compile Include="rol\frmrol.aspx.designer.cs">
       <DependentUpon>frmrol.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="sexo\frmbuscarsexo.aspx.cs">
+      <DependentUpon>frmbuscarsexo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="sexo\frmbuscarsexo.aspx.designer.cs">
+      <DependentUpon>frmbuscarsexo.aspx</DependentUpon>
     </Compile>
     <Compile Include="sexo\frmhabilitarsexo.aspx.cs">
       <DependentUpon>frmhabilitarsexo.aspx</DependentUpon>
@@ -320,6 +361,13 @@
     </Compile>
     <Compile Include="templates\Plantilla.Master.designer.cs">
       <DependentUpon>Plantilla.Master</DependentUpon>
+    </Compile>
+    <Compile Include="tipodocumento\frmbuscartipodocumento.aspx.cs">
+      <DependentUpon>frmbuscartipodocumento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tipodocumento\frmbuscartipodocumento.aspx.designer.cs">
+      <DependentUpon>frmbuscartipodocumento.aspx</DependentUpon>
     </Compile>
     <Compile Include="tipodocumento\frmhabilitartipodocumento.aspx.cs">
       <DependentUpon>frmhabilitartipodocumento.aspx</DependentUpon>

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Muerte Lenta | Sexo" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmsexo.aspx.cs" Inherits="pe.com.muertelenta.ui.sexo.frmsexo" %>
+﻿<%@ Page Title="Muerte Lenta | Sexo" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmsexo.aspx.cs" Inherits="pe.com.muertelenta.ui.sexo.frmsexo" ValidateRequest="false" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -16,6 +16,7 @@
     <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" OnClick="btnActualizar_Click" />
     <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" OnClick="btnEliminar_Click" OnClientClick="return confirm('¿Quieres eliminar el registro?');" />
     <asp:Button ID="btnHabilitar" runat="server" Text="Habilitar" OnClick="btnHabilitar_Click" />
+    <asp:Button ID="btnIrBuscar" runat="server" Text="Buscar" OnClick="btnIrBuscar_Click" />
     <br />
     <asp:GridView ID="gvSexo" runat="server" OnRowCommand="gvSexo_RowCommand" AutoGenerateColumns="false">
         <Columns>

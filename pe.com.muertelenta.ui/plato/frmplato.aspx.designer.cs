@@ -240,13 +240,13 @@ namespace pe.com.muertelenta.ui.plato
         protected global::System.Web.UI.WebControls.Button btnHabilitar;
 
         /// <summary>
-        /// btnBuscar control.
+        /// btnIrBuscar control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnBuscar;
+        protected global::System.Web.UI.WebControls.Button btnIrBuscar;
 
         /// <summary>
         /// gvPlato control.

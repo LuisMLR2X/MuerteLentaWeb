@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Muerte Lenta | Empleado" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmempleado.aspx.cs" Inherits="pe.com.muertelenta.ui.empleado.frmempleado" %>
+﻿<%@ Page Title="Muerte Lenta | Empleado" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmempleado.aspx.cs" Inherits="pe.com.muertelenta.ui.empleado.frmempleado" ValidateRequest="false" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -21,7 +21,7 @@
     <asp:TextBox ID="txtFec" runat="server" TextMode="Date"></asp:TextBox>
     <br />
     <asp:Label ID="Label7" runat="server" Text="Dirección:"></asp:Label>
-    <asp:TextBox ID="txtDir" runat="server"></asp:TextBox>
+    <asp:TextBox ID="txtDir" runat="server" TextMode="MultiLine"></asp:TextBox>
     <br />
     <asp:Label ID="Label8" runat="server" Text="Teléfono:"></asp:Label>
     <asp:TextBox ID="txtTel" runat="server"></asp:TextBox>
@@ -67,6 +67,7 @@
     <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" OnClick="btnActualizar_Click" />
     <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" OnClick="btnEliminar_Click" OnClientClick="return confirm('¿Quieres eliminar el registro?');" />
     <asp:Button ID="btnHabilitar" runat="server" Text="Habilitar" OnClick="btnHabilitar_Click" />
+    <asp:Button ID="btnIrBuscar" runat="server" Text="Buscar" OnClick="btnIrBuscar_Click" />
     <br />
     <asp:GridView ID="gvEmpleado" runat="server" OnRowCommand="gvEmpleado_RowCommand" AutoGenerateColumns="false">
         <Columns>

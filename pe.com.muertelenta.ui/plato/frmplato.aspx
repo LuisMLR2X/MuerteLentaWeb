@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Muerte Lenta | Plato" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmplato.aspx.cs" Inherits="pe.com.muertelenta.ui.plato.frmplato" %>
+﻿<%@ Page Title="Muerte Lenta | Plato" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmplato.aspx.cs" Inherits="pe.com.muertelenta.ui.plato.frmplato" ValidateRequest="false" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -9,7 +9,7 @@
     <asp:TextBox ID="txtNom" runat="server"></asp:TextBox>
     <br />
     <asp:Label ID="Label3" runat="server" Text="Descripción:"></asp:Label>
-    <asp:TextBox ID="txtDesc" runat="server"></asp:TextBox>
+    <asp:TextBox ID="txtDesc" runat="server" TextMode="MultiLine"></asp:TextBox>
     <br />
     <asp:Label ID="Label4" runat="server" Text="Precio:"></asp:Label>
     <asp:TextBox ID="txtPre" runat="server"></asp:TextBox>
@@ -37,7 +37,7 @@
     <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" OnClick="btnActualizar_Click" />
     <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" OnClick="btnEliminar_Click" OnClientClick="return confirm('¿Quieres eliminar el registro?');" />
     <asp:Button ID="btnHabilitar" runat="server" Text="Habilitar" OnClick="btnHabilitar_Click" />
-    <asp:Button ID="btnBuscar" runat="server" Text="Buscar" OnClick="btnBuscar_Click" />
+    <asp:Button ID="btnIrBuscar" runat="server" Text="Buscar" OnClick="btnIrBuscar_Click" />
     <br />
     <asp:GridView ID="gvPlato" runat="server" OnRowCommand="gvPlato_RowCommand" AutoGenerateColumns="false">
         <Columns>
