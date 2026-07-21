@@ -25,22 +25,24 @@ namespace pe.com.muertelenta.ui.tipoplato
 
         protected void gvTipoPlato_RowCommand(object sender, GridViewCommandEventArgs e)
         {
+            int index = Convert.ToInt32(e.CommandArgument);
+            GridViewRow row = gvTipoPlato.Rows[index];
+            int cod = Convert.ToInt32(row.Cells[0].Text);
+
+            bool res = false;
+
             if (e.CommandName == "Habilitar")
             {
-                int index = Convert.ToInt32(e.CommandArgument);
-                GridViewRow row = gvTipoPlato.Rows[index];
-                int cod = Convert.ToInt32(row.Cells[0].Text);
-
-                if (bal.enable(cod))
-                {
-                    Util.MensajePersonalizado(this, "Registro habilitado correctamente.");
-                    CargarDatos();
-                }
-                else
-                {
-                    Util.MensajePersonalizado(this, "Error al habilitar el registro.");
-                }
+                res = bal.enable(cod);
+                Util.MensajePersonalizado(this, res ? "Registro habilitado correctamente." : "Error al habilitar el registro.");
             }
+            else if (e.CommandName == "Deshabilitar")
+            {
+                res = bal.delete(cod);
+                Util.MensajePersonalizado(this, res ? "Registro deshabilitado correctamente." : "Error al deshabilitar el registro.");
+            }
+
+            if (res) CargarDatos();
         }
 
         protected void btnRegresar_Click(object sender, EventArgs e)
