@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="Muerte Lenta | Plato" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmplato.aspx.cs" Inherits="pe.com.muertelenta.ui.plato.frmplato" ValidateRequest="false" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-</asp:Content>
+<%@ Page Title="Muerte Lenta | Plato" Language="C#" MasterPageFile="~/templates/Plantilla.Master" AutoEventWireup="true" CodeBehind="frmplato.aspx.cs" Inherits="pe.com.muertelenta.ui.plato.frmplato" ValidateRequest="false" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"></asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:Label ID="Label1" runat="server" Text="Codigo:"></asp:Label>
     <asp:TextBox ID="txtCod" runat="server"></asp:TextBox>
@@ -12,10 +12,10 @@
     <asp:TextBox ID="txtDesc" runat="server" TextMode="MultiLine"></asp:TextBox>
     <br />
     <asp:Label ID="Label4" runat="server" Text="Precio:"></asp:Label>
-    <asp:TextBox ID="txtPre" runat="server"></asp:TextBox>
+    <asp:TextBox ID="txtPre" runat="server" TextMode="Number"></asp:TextBox>
     <br />
     <asp:Label ID="Label5" runat="server" Text="Cantidad:"></asp:Label>
-    <asp:TextBox ID="txtCan" runat="server"></asp:TextBox>
+    <asp:TextBox ID="txtCan" runat="server" TextMode="Number"></asp:TextBox>
     <br />
     <asp:Label ID="Label6" runat="server" Text="Fecha Ingreso:"></asp:Label>
     <asp:TextBox ID="txtFecIng" runat="server" TextMode="Date"></asp:TextBox>
@@ -30,7 +30,7 @@
     <asp:DropDownList ID="ddlRefPlato" runat="server"></asp:DropDownList>
     <br />
     <asp:Label ID="Label10" runat="server" Text="Estado:"></asp:Label>
-    <asp:CheckBox ID="chkEst" runat="server" Text="Habilitado"/>
+    <asp:CheckBox ID="chkEst" runat="server" Text="Habilitado" />
     <br />
     <asp:Button ID="btnNuevo" runat="server" Text="Nuevo" OnClick="btnNuevo_Click" />
     <asp:Button ID="btnRegistrar" runat="server" Text="Registrar" OnClick="btnRegistrar_Click" />
@@ -49,19 +49,13 @@
             <asp:BoundField DataField="fechaingreso" HeaderText="F. Ingreso" DataFormatString="{0:yyyy-MM-dd}" />
             <asp:BoundField DataField="fechacaducidad" HeaderText="F. Caducidad" DataFormatString="{0:yyyy-MM-dd}" />
             <asp:TemplateField HeaderText="Tipo Plato">
-                <ItemTemplate>
-                    <%# Eval("tipoplato.nombre") %>
-                </ItemTemplate>
+                <ItemTemplate><%# Eval("tipoplato.nombre") %></ItemTemplate>
             </asp:TemplateField>
             <asp:TemplateField HeaderText="Refrigerable">
-                <ItemTemplate>
-                    <%# Eval("refrigerableplato.nombre") %>
-                </ItemTemplate>
+                <ItemTemplate><%# Eval("refrigerableplato.nombre") %></ItemTemplate>
             </asp:TemplateField>
             <asp:TemplateField HeaderText="Estado">
-                <ItemTemplate>
-                    <%# Convert.ToBoolean(Eval("estado")) ? "Habilitado" : "Deshabilitado" %>
-                </ItemTemplate>
+                <ItemTemplate><%# Convert.ToBoolean(Eval("estado")) ? "Habilitado" : "Deshabilitado" %></ItemTemplate>
             </asp:TemplateField>
             <asp:ButtonField Text="Seleccionar" CommandName="Seleccionar" />
         </Columns>
