@@ -2,6 +2,7 @@
 using pe.com.muertelenta.bo;
 using pe.com.muertelenta.ui.util;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Web;
 using System.Web.UI.WebControls;
@@ -11,19 +12,47 @@ namespace pe.com.muertelenta.ui.plato
     public partial class frmplato : System.Web.UI.Page
     {
         private PlatoBAL bal = new PlatoBAL();
+        private TipoPlatoBAL baltp = new TipoPlatoBAL();
+        private RefrigerablePlatoBAL balref = new RefrigerablePlatoBAL();
         private PlatoBO obj = new PlatoBO();
+        private TipoPlatoBO objtp = new TipoPlatoBO();
+        private RefrigerablePlatoBO objref = new RefrigerablePlatoBO();
+        private int cod = 0, can = 0, codtp = 0, codref = 0;
+        private string nom = "", des = "";
+        private decimal pre = 0;
+        private DateTime fecpre, feccad;
+        private bool est = false, res = false;
+
+        private void CargarCombos()
+        {
+            List<TipoPlatoBO> tipoplatos = baltp.findAllCustom();
+            List<RefrigerablePlatoBO> refrigerables = balref.findAllCustom();
+
+            tipoplatos.Insert(0, new TipoPlatoBO { codigo = 0, nombre = "Seleccione un tipo de plato", estado = true });
+            refrigerables.Insert(0, new RefrigerablePlatoBO { codigo = 0, nombre = "Seleccione un estado de refrigeracion", estado = true });
+
+            cboTipoPlato.DataSource = tipoplatos;
+            cboTipoPlato.DataTextField = "nombre";
+            cboTipoPlato.DataValueField = "codigo";
+            cboTipoPlato.DataBind();
+
+            cboRefrigerable.DataSource = refrigerables;
+            cboRefrigerable.DataTextField = "nombre";
+            cboRefrigerable.DataValueField = "codigo";
+            cboRefrigerable.DataBind();
+        }
 
         private void Bloquear()
         {
             txtCod.Enabled = false;
             txtNom.Enabled = false;
-            txtDesc.Enabled = false;
+            txtDes.Enabled = false;
             txtPre.Enabled = false;
             txtCan.Enabled = false;
-            txtFecIng.Enabled = false;
+            txtFecPre.Enabled = false;
             txtFecCad.Enabled = false;
-            ddlTipoPlato.Enabled = false;
-            ddlRefPlato.Enabled = false;
+            cboTipoPlato.Enabled = false;
+            cboRefrigerable.Enabled = false;
             chkEst.Enabled = false;
             btnRegistrar.Enabled = false;
             btnActualizar.Enabled = false;
@@ -34,13 +63,13 @@ namespace pe.com.muertelenta.ui.plato
         {
             txtCod.Enabled = true;
             txtNom.Enabled = true;
-            txtDesc.Enabled = true;
+            txtDes.Enabled = true;
             txtPre.Enabled = true;
             txtCan.Enabled = true;
-            txtFecIng.Enabled = true;
+            txtFecPre.Enabled = true;
             txtFecCad.Enabled = true;
-            ddlTipoPlato.Enabled = true;
-            ddlRefPlato.Enabled = true;
+            cboTipoPlato.Enabled = true;
+            cboRefrigerable.Enabled = true;
             chkEst.Enabled = true;
             btnRegistrar.Enabled = true;
             btnActualizar.Enabled = true;
@@ -51,48 +80,40 @@ namespace pe.com.muertelenta.ui.plato
         {
             txtCod.Text = "";
             txtNom.Text = "";
-            txtDesc.Text = "";
+            txtDes.Text = "";
             txtPre.Text = "";
             txtCan.Text = "";
-            txtFecIng.Text = "";
+            txtFecPre.Text = "";
             txtFecCad.Text = "";
-            ddlTipoPlato.SelectedIndex = 0;
-            ddlRefPlato.SelectedIndex = 0;
+            cboTipoPlato.SelectedIndex = 0;
+            cboRefrigerable.SelectedIndex = 0;
             chkEst.Checked = false;
             txtNom.Focus();
         }
 
-        private void CargarCombos()
+        private void SoloLectura()
         {
-            var tipoplatos = new TipoPlatoBAL().findAllCustom();
-            tipoplatos.Insert(0, new TipoPlatoBO { codigo = 0, nombre = "Seleccione un tipo de plato", estado = true });
-            ddlTipoPlato.DataSource = tipoplatos;
-            ddlTipoPlato.DataTextField = "nombre";
-            ddlTipoPlato.DataValueField = "codigo";
-            ddlTipoPlato.DataBind();
-
-            var refrigerables = new RefrigerablePlatoBAL().findAllCustom();
-            refrigerables.Insert(0, new RefrigerablePlatoBO { codigo = 0, nombre = "Seleccione un estado de refrigeracion", estado = true });
-            ddlRefPlato.DataSource = refrigerables;
-            ddlRefPlato.DataTextField = "nombre";
-            ddlRefPlato.DataValueField = "codigo";
-            ddlRefPlato.DataBind();
+            txtCod.ReadOnly = true;
         }
 
-        private void CargarDatos()
+        private void CargarPlato()
         {
-            gvPlato.DataSource = bal.findAllCustom();
+            List<PlatoBO> platos = bal.findAllCustom();
+            gvPlato.DataSource = platos;
             gvPlato.DataBind();
+            lblCantidad.Text = "Total de Registros: " + platos.Count.ToString();
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            chkEst.InputAttributes["class"] = "form-check-input";
+            chkEst.InputAttributes["role"] = "switch";
             if (!IsPostBack)
             {
+                CargarPlato();
                 CargarCombos();
                 Bloquear();
-                txtCod.ReadOnly = true;
-                CargarDatos();
+                SoloLectura();
             }
         }
 
@@ -104,50 +125,91 @@ namespace pe.com.muertelenta.ui.plato
             txtCod.Text = bal.setCode().ToString();
         }
 
-        private bool Validar()
-        {
-            if (txtNom.Text == "") { Util.MensajePersonalizado(this, "Ingrese el nombre"); txtNom.Focus(); return false; }
-            if (txtDesc.Text == "") { Util.MensajePersonalizado(this, "Ingrese la descripcion"); txtDesc.Focus(); return false; }
-            if (txtPre.Text == "") { Util.MensajePersonalizado(this, "Ingrese el precio"); txtPre.Focus(); return false; }
-            if (txtCan.Text == "") { Util.MensajePersonalizado(this, "Ingrese la cantidad"); txtCan.Focus(); return false; }
-            if (txtFecIng.Text == "") { Util.MensajePersonalizado(this, "Ingrese la fecha de ingreso"); txtFecIng.Focus(); return false; }
-            if (txtFecCad.Text == "") { Util.MensajePersonalizado(this, "Ingrese la fecha de caducidad"); txtFecCad.Focus(); return false; }
-            if (ddlTipoPlato.SelectedIndex == 0) { Util.MensajePersonalizado(this, "Seleccione un tipo de plato"); ddlTipoPlato.Focus(); return false; }
-            if (ddlRefPlato.SelectedIndex == 0) { Util.MensajePersonalizado(this, "Seleccione un estado de refrigeracion"); ddlRefPlato.Focus(); return false; }
-            return true;
-        }
-
-        private void LlenarObjeto()
-        {
-            obj.nombre = txtNom.Text;
-            obj.descripcion = txtDesc.Text;
-            obj.precio = Convert.ToDecimal(txtPre.Text);
-            obj.cantidad = Convert.ToInt32(txtCan.Text);
-            obj.fechaingreso = Convert.ToDateTime(txtFecIng.Text);
-            obj.fechacaducidad = Convert.ToDateTime(txtFecCad.Text);
-            obj.estado = chkEst.Checked;
-            obj.tipoplato = new TipoPlatoBO { codigo = Convert.ToInt32(ddlTipoPlato.SelectedValue) };
-            obj.refrigerableplato = new RefrigerablePlatoBO { codigo = Convert.ToInt32(ddlRefPlato.SelectedValue) };
-        }
-
         protected void btnRegistrar_Click(object sender, EventArgs e)
         {
             try
             {
-                if (!Validar()) return;
-                LlenarObjeto();
-
-                if (bal.add(obj))
+                if (txtNom.Text == "")
                 {
-                    Util.MensajePersonalizado(this, "Se registró el plato");
-                    CargarDatos();
-                    Limpiar();
-                    Bloquear();
-                    btnNuevo.Enabled = true;
+                    Util.MensajePersonalizado(this, "Ingrese el nombre");
+                    txtNom.Focus();
+                }
+                else if (txtDes.Text == "")
+                {
+                    Util.MensajePersonalizado(this, "Ingrese la descripcion");
+                    txtDes.Focus();
+                }
+                else if (txtPre.Text == "")
+                {
+                    Util.MensajePersonalizado(this, "Ingrese el precio");
+                    txtPre.Focus();
+                }
+                else if (txtCan.Text == "")
+                {
+                    Util.MensajePersonalizado(this, "Ingrese la cantidad");
+                    txtCan.Focus();
+                }
+                else if (txtFecPre.Text == "")
+                {
+                    Util.MensajePersonalizado(this, "Ingrese la fecha de preparacion");
+                    txtFecPre.Focus();
+                }
+                else if (txtFecCad.Text == "")
+                {
+                    Util.MensajePersonalizado(this, "Ingrese la fecha de caducidad");
+                    txtFecCad.Focus();
+                }
+                else if (cboTipoPlato.SelectedIndex == 0)
+                {
+                    Util.MensajePersonalizado(this, "Seleccione un tipo de plato");
+                    cboTipoPlato.Focus();
+                }
+                else if (cboRefrigerable.SelectedIndex == 0)
+                {
+                    Util.MensajePersonalizado(this, "Seleccione un estado de refrigeracion");
+                    cboRefrigerable.Focus();
                 }
                 else
                 {
-                    Util.MensajePersonalizado(this, "No se pudo registrar el plato");
+                    nom = txtNom.Text;
+                    des = txtDes.Text;
+                    pre = Convert.ToDecimal(txtPre.Text);
+                    can = Convert.ToInt32(txtCan.Text);
+                    fecpre = Convert.ToDateTime(txtFecPre.Text);
+                    feccad = Convert.ToDateTime(txtFecCad.Text);
+                    codtp = Convert.ToInt32(cboTipoPlato.SelectedValue);
+                    codref = Convert.ToInt32(cboRefrigerable.SelectedValue);
+                    est = chkEst.Checked;
+
+                    obj.nombre = nom;
+                    obj.descripcion = des;
+                    obj.precio = pre;
+                    obj.cantidad = can;
+                    obj.fechaingreso = fecpre;
+                    obj.fechacaducidad = feccad;
+
+                    objtp.codigo = codtp;
+                    obj.tipoplato = objtp;
+
+                    objref.codigo = codref;
+                    obj.refrigerableplato = objref;
+
+                    obj.estado = est;
+
+                    res = bal.add(obj);
+
+                    if (res == true)
+                    {
+                        Util.MensajePersonalizado(this, "Se registro el plato");
+                        CargarPlato();
+                        Limpiar();
+                        Bloquear();
+                        btnNuevo.Enabled = true;
+                    }
+                    else
+                    {
+                        Util.MensajePersonalizado(this, "No se pudo registrar el plato");
+                    }
                 }
             }
             catch (Exception ex)
@@ -160,14 +222,39 @@ namespace pe.com.muertelenta.ui.plato
         {
             try
             {
-                if (!Validar()) return;
-                obj.codigo = Convert.ToInt32(txtCod.Text);
-                LlenarObjeto();
+                cod = Convert.ToInt32(txtCod.Text);
+                nom = txtNom.Text;
+                des = txtDes.Text;
+                pre = Convert.ToDecimal(txtPre.Text);
+                can = Convert.ToInt32(txtCan.Text);
+                fecpre = Convert.ToDateTime(txtFecPre.Text);
+                feccad = Convert.ToDateTime(txtFecCad.Text);
+                codtp = Convert.ToInt32(cboTipoPlato.SelectedValue);
+                codref = Convert.ToInt32(cboRefrigerable.SelectedValue);
+                est = chkEst.Checked;
 
-                if (bal.update(obj, obj.codigo))
+                obj.codigo = cod;
+                obj.nombre = nom;
+                obj.descripcion = des;
+                obj.precio = pre;
+                obj.cantidad = can;
+                obj.fechaingreso = fecpre;
+                obj.fechacaducidad = feccad;
+
+                objtp.codigo = codtp;
+                obj.tipoplato = objtp;
+
+                objref.codigo = codref;
+                obj.refrigerableplato = objref;
+
+                obj.estado = est;
+
+                res = bal.update(obj, cod);
+
+                if (res == true)
                 {
-                    Util.MensajePersonalizado(this, "Se actualizó el plato");
-                    CargarDatos();
+                    Util.MensajePersonalizado(this, "Se actualizo el plato");
+                    CargarPlato();
                     Limpiar();
                     Bloquear();
                     btnNuevo.Enabled = true;
@@ -187,12 +274,13 @@ namespace pe.com.muertelenta.ui.plato
         {
             try
             {
-                int cod = Convert.ToInt32(txtCod.Text);
-
-                if (bal.delete(cod))
+                cod = Convert.ToInt32(txtCod.Text);
+                obj.codigo = cod;
+                res = bal.delete(cod);
+                if (res == true)
                 {
-                    Util.MensajePersonalizado(this, "Se eliminó el plato");
-                    CargarDatos();
+                    Util.MensajePersonalizado(this, "Se elimino el plato");
+                    CargarPlato();
                     Limpiar();
                     Bloquear();
                     btnNuevo.Enabled = true;
@@ -213,12 +301,7 @@ namespace pe.com.muertelenta.ui.plato
             Util.AbrirPagina("frmhabilitarplato.aspx");
         }
 
-        protected void btnIrBuscar_Click(object sender, EventArgs e)
-        {
-            Util.AbrirPagina("frmbuscarplato.aspx");
-        }
-
-        protected void gvPlato_RowCommand(object sender, GridViewCommandEventArgs e)
+        protected void gvTipoPlato_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "Seleccionar")
             {
@@ -234,19 +317,19 @@ namespace pe.com.muertelenta.ui.plato
                     {
                         txtCod.Text = plat.codigo.ToString();
                         txtNom.Text = HttpUtility.HtmlDecode(plat.nombre);
-                        txtDesc.Text = HttpUtility.HtmlDecode(plat.descripcion);
+                        txtDes.Text = HttpUtility.HtmlDecode(plat.descripcion);
                         txtPre.Text = plat.precio.ToString();
                         txtCan.Text = plat.cantidad.ToString();
-                        txtFecIng.Text = plat.fechaingreso.ToString("yyyy-MM-dd");
+                        txtFecPre.Text = plat.fechaingreso.ToString("yyyy-MM-dd");
                         txtFecCad.Text = plat.fechacaducidad.ToString("yyyy-MM-dd");
                         chkEst.Checked = plat.estado;
 
-                        ddlTipoPlato.ClearSelection();
-                        var itemTP = ddlTipoPlato.Items.FindByText(plat.tipoplato.nombre);
+                        cboTipoPlato.ClearSelection();
+                        var itemTP = cboTipoPlato.Items.FindByText(plat.tipoplato.nombre);
                         if (itemTP != null) itemTP.Selected = true;
 
-                        ddlRefPlato.ClearSelection();
-                        var itemRP = ddlRefPlato.Items.FindByText(plat.refrigerableplato.nombre);
+                        cboRefrigerable.ClearSelection();
+                        var itemRP = cboRefrigerable.Items.FindByText(plat.refrigerableplato.nombre);
                         if (itemRP != null) itemRP.Selected = true;
                     }
                 }

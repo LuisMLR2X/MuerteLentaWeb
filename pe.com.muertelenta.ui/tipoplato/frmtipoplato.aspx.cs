@@ -3,7 +3,7 @@ using pe.com.muertelenta.bo;
 using pe.com.muertelenta.ui.util;
 using System;
 using System.Collections.Generic;
-using System.Web.UI;
+using System.Diagnostics;
 using System.Web.UI.WebControls;
 
 namespace pe.com.muertelenta.ui.tipoplato
@@ -12,6 +12,9 @@ namespace pe.com.muertelenta.ui.tipoplato
     {
         private TipoPlatoBAL bal = new TipoPlatoBAL();
         private TipoPlatoBO obj = new TipoPlatoBO();
+        private int cod = 0;
+        private string nom = "";
+        private bool est = false, res = false;
 
         private void Bloquear()
         {
@@ -33,26 +36,38 @@ namespace pe.com.muertelenta.ui.tipoplato
             btnEliminar.Enabled = true;
         }
 
+        private void SoloLectura()
+        {
+            txtCod.ReadOnly = true;
+        }
+
         private void Limpiar()
         {
             txtCod.Text = "";
             txtNom.Text = "";
             chkEst.Checked = false;
+            txtNom.Focus();
         }
 
         private void CargarTipoPlato()
         {
-            gvTipoPlato.DataSource = bal.findAll();
+            List<TipoPlatoBO> tipoplatos = bal.findAllCustom();
+            gvTipoPlato.DataSource = tipoplatos;
             gvTipoPlato.DataBind();
+            lblCantidad.Text = "Total de Registros: " + tipoplatos.Count.ToString();
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            chkEst.InputAttributes["class"] = "form-check-input";
+            chkEst.InputAttributes["role"] = "switch";
+
             if (!IsPostBack)
             {
                 Bloquear();
-                txtCod.ReadOnly = true;
+                SoloLectura();
                 CargarTipoPlato();
+                chkEst.Checked = true;
             }
         }
 
@@ -66,60 +81,102 @@ namespace pe.com.muertelenta.ui.tipoplato
 
         protected void btnRegistrar_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtNom.Text))
+            try
             {
-                Util.MensajePersonalizado(this, "Ingrese el nombre");
-                return;
+                if (txtNom.Text == "")
+                {
+                    Util.MensajePersonalizado(this, "Ingrese el nombre");
+                    txtNom.Focus();
+                    return;
+                }
+
+                nom = txtNom.Text;
+                est = chkEst.Checked;
+                obj.nombre = nom;
+                obj.estado = est;
+                res = bal.add(obj);
+
+                if (res == true)
+                {
+                    Util.MensajePersonalizado(this, "Se registro el Tipo de Plato");
+                    CargarTipoPlato();
+                    Limpiar();
+                    Bloquear();
+                    btnNuevo.Enabled = true;
+                }
+                else
+                {
+                    Util.MensajePersonalizado(this, "No se registro el tipo de plato");
+                }
             }
-            obj.nombre = txtNom.Text;
-            obj.estado = chkEst.Checked;
-            if (bal.add(obj))
+            catch (Exception ex)
             {
-                Util.MensajePersonalizado(this, "Se registró el Tipo de Plato");
-                CargarTipoPlato();
-                Limpiar();
-                Bloquear();
-                btnNuevo.Enabled = true;
-            }
-            else
-            {
-                Util.MensajePersonalizado(this, "No se registró el tipo de plato");
+                Debug.WriteLine(ex.ToString());
             }
         }
 
         protected void btnActualizar_Click(object sender, EventArgs e)
         {
-            obj.codigo = Convert.ToInt32(txtCod.Text);
-            obj.nombre = txtNom.Text;
-            obj.estado = chkEst.Checked;
-            if (bal.update(obj, obj.codigo))
+            try
             {
-                Util.MensajePersonalizado(this, "Se actualizó el Tipo de Plato");
-                CargarTipoPlato();
-                Limpiar();
-                Bloquear();
-                btnNuevo.Enabled = true;
+                if (txtNom.Text == "")
+                {
+                    Util.MensajePersonalizado(this, "Ingrese el nombre");
+                    txtNom.Focus();
+                    return;
+                }
+
+                cod = Convert.ToInt32(txtCod.Text);
+                nom = txtNom.Text;
+                est = chkEst.Checked;
+                obj.codigo = cod;
+                obj.nombre = nom;
+                obj.estado = est;
+                res = bal.update(obj, cod);
+
+                if (res == true)
+                {
+                    Util.MensajePersonalizado(this, "Se actualizo el Tipo de Plato");
+                    CargarTipoPlato();
+                    Limpiar();
+                    Bloquear();
+                    btnNuevo.Enabled = true;
+                }
+                else
+                {
+                    Util.MensajePersonalizado(this, "No se pudo actualizar el Tipo de Plato");
+                }
             }
-            else
+            catch (Exception ex)
             {
-                Util.MensajePersonalizado(this, "No se pudo actualizar el Tipo de Plato");
+                Debug.WriteLine(ex.ToString());
             }
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)
         {
-            int cod = Convert.ToInt32(txtCod.Text);
-            if (bal.delete(cod))
+            try
             {
-                Util.MensajePersonalizado(this, "Se eliminó el Tipo de Plato");
-                CargarTipoPlato();
-                Limpiar();
-                Bloquear();
-                btnNuevo.Enabled = true;
+                cod = Convert.ToInt32(txtCod.Text);
+                obj.codigo = cod;
+                res = bal.delete(cod);
+
+                if (res == true)
+                {
+                    Util.MensajePersonalizado(this, "Se elimino el Tipo de Plato");
+                    CargarTipoPlato();
+                    Limpiar();
+                    Bloquear();
+                    btnNuevo.Enabled = true;
+                }
+                else
+                {
+                    Util.MensajePersonalizado(this, "No se pudo eliminar el Tipo de Plato");
+                }
             }
-            else
+            catch (Exception ex)
             {
-                Util.MensajePersonalizado(this, "No se pudo eliminar el Tipo de Plato");
+                Debug.WriteLine(ex.ToString());
             }
         }
 
@@ -137,13 +194,26 @@ namespace pe.com.muertelenta.ui.tipoplato
         {
             if (e.CommandName == "Seleccionar")
             {
-                Desbloquear();
-                btnRegistrar.Enabled = false;
-                int index = Convert.ToInt32(e.CommandArgument);
-                GridViewRow row = gvTipoPlato.Rows[index];
-                txtCod.Text = row.Cells[0].Text;
-                txtNom.Text = row.Cells[1].Text;
-                chkEst.Checked = (row.Cells[2].Controls[0] as DataBoundLiteralControl).Text.Trim() == "Habilitado";
+                try
+                {
+                    Desbloquear();
+                    btnRegistrar.Enabled = false;
+                    int index = Convert.ToInt32(e.CommandArgument);
+
+                    int cod = Convert.ToInt32(gvTipoPlato.Rows[index].Cells[0].Text);
+                    TipoPlatoBO tp = bal.findById(cod);
+
+                    if (tp != null)
+                    {
+                        txtCod.Text = tp.codigo.ToString();
+                        txtNom.Text = tp.nombre;
+                        chkEst.Checked = tp.estado;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.ToString());
+                }
             }
         }
     }
